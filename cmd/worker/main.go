@@ -26,20 +26,16 @@ func main() {
 			continue
 		}
 
-		// O "Map" vai guardar a categoria como chave e a soma do dinheiro como valor
 		gastosPorCategoria := make(map[string]float64)
 		var totalGasto float64
 
-		// Varremos todas as notas fiscais
 		for _, d := range despesas {
 			totalGasto += d.ValorDocumento
-			// Somamos o valor dentro da categoria específica
 			gastosPorCategoria[d.TipoDespesa] += d.ValorDocumento
 		}
 
 		fmt.Printf("  -> Total gasto nas últimas %d notas: R$ %.2f\n", len(despesas), totalGasto)
 
-		// Se houver gastos, imprimimos o detalhamento
 		if len(gastosPorCategoria) > 0 {
 			fmt.Println("  -> Detalhamento de gastos:")
 			for categoria, valor := range gastosPorCategoria {
